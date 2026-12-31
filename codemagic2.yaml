@@ -1,0 +1,28 @@
+workflows:
+  ios-zip:
+    name: Build yuris ZIP
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Xcode Project
+        script: xcodegen generate
+      - name: Build Unsigned App
+        script: |
+          xcodebuild -project yuris.xcodeproj \
+            -scheme yuris \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/yuris.app Payload/
+          zip -r yuris.ipa Payload
+          zip yuris.zip yuris.ipa
+    artifacts:
+      - yuris.zip
