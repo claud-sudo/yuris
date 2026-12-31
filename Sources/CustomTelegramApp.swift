@@ -1370,4 +1370,32 @@ struct SettingsInfoView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 }
+struct ContentUnavailableView: View {
+    let title: String
+    let systemImage: String
+    var description: Text? = nil
+
+    init(_ title: String, systemImage: String, description: Text? = nil) {
+        self.title = title
+        self.systemImage = systemImage
+        self.description = description
+    }
+
+    var body: some View {
+        VStack(spacing: 10) {
+            Image(systemName: systemImage)
+                .font(.system(size: 36))
+                .foregroundStyle(.secondary)
+            Text(title)
+                .font(.headline)
+            if let description {
+                description
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 30)
+    }
+}
 
